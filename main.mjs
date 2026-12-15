@@ -1,6 +1,6 @@
 import fs from 'fs';
-for (let f of fs.readdirSync('/input')) {
-  const s = fs.readFileSync('/input/' + f, 'utf8').trim().split(/\s+/).slice(1);
-  let o = s.map(x => x.replace(/(.)\1*/g, (m, c) => m.length + c)).join('\n');
-  fs.writeFileSync('/output/' + f.replace(/\.in$/, '.out'), o);
+for (const f of fs.readdirSync('/input')) {
+  const parts = fs.readFileSync('/input/' + f, 'utf8').trim().split(/\s+/).slice(1);
+  const lines = parts.map(s => s.replace(/(.)\1*/g, (m, c) => m.length + c));
+  fs.writeFileSync('/output/' + f.replace(/\.in$/, '.out'), lines.join('\n'));
 }
